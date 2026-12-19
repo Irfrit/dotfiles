@@ -1,0 +1,22 @@
+{
+  "autohide": true,
+  "intelligentAutohide": true,
+  "showAppsButton": true,
+  "showTooltips": true,
+  "hoverEffect": "zoom",
+  "launchBounce": true,
+  "advancedTooltips": true,
+  "opacity": 0.8,
+  "shape": "rounded",
+  "bgColor": "theme",
+  "itemSpacing": 4,
+  "minimizeMode": "off",
+  "clickToMinimize": false,
+  "showUrgentHint": true,
+  "urgentOnNotification": true,
+  "urgentSound": true,
+  "urgentSoundName": "bell",
+  "revealDelay": 160,
+  "tooltipDelay": 450,
+  "iconSize": 28
+}

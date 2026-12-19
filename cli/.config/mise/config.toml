@@ -1,0 +1,6 @@
+[tools]
+dotnet = "latest"
+node = "26.14.0"
+python = "latest"
+
+[settings.upgrade]

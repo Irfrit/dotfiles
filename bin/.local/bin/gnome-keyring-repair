@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Repair plaintext gnome-keyring files corrupted by secrets containing newlines.
+
+A keyring with no password is stored in a line-based ini/GKeyFile format, but
+gnome-keyring writes secret values without escaping embedded newlines. Any app
+storing a multi-line secret (e.g. ProtonVPN's JSON blob with PEM certificates)
+makes the file unparseable, so the daemon rejects the whole keyring and silently
+creates an empty replacement -- every stored password appears to be lost.
+
+This rejoins such spilled values with proper \\n escapes. It only touches files
+that currently fail to parse, and only rewrites when the repaired result parses.
+
+Run before gnome-keyring-daemon starts (see the systemd drop-in that calls this).
+"""
+
+import os
+import shutil
+import sys
+import time
+
+import gi
+from gi.repository import GLib
+
+KEYRING_DIR = os.path.expanduser("~/.local/share/keyrings")
+
+# Keys gnome-keyring emits; anything else at line start is a spilled value.
+KEYS = (
+    "item-type",
+    "display-name",
+    "secret",
+    "binary-secret",
+    "mtime",
+    "ctime",
+    "name",
+    "type",
+    "value",
+    "lock-on-idle",
+    "lock-after",
+    "lock-timeout",
+)
+
+
+def parses(path):
+    kf = GLib.KeyFile()
+    try:
+        kf.load_from_file(path, GLib.KeyFileFlags.NONE)
+        return True
+    except GLib.Error:
+        return False
+
+
+def is_structural(line):
+    if line == "":
+        return True
+    if line.startswith("[") and line.endswith("]"):
+        return True
+    return any(line.startswith(k + "=") for k in KEYS)
+
+
+def repair_text(text):
+    lines = text.split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+
+    out = []
+    joins = 0
+    for line in lines:
+        if is_structural(line) or not out:
+            out.append(line)
+        else:
+            # Continuation of a value that was written with a raw newline.
+            out[-1] += "\\n" + line
+            joins += 1
+    return "\n".join(out) + "\n", joins
+
+
+def repair_file(path):
+    with open(path, "r", encoding="utf-8", errors="surrogateescape") as f:
+        original = f.read()
+
+    if not original.startswith("[keyring]"):
+        return False  # binary keyring, not our format
+
+    repaired, joins = repair_text(original)
+    if joins == 0 or repaired == original:
+        return False
+
+    tmp = path + ".repair-tmp"
+    with open(tmp, "w", encoding="utf-8", errors="surrogateescape") as f:
+        f.write(repaired)
+    os.chmod(tmp, 0o600)
+
+    if not parses(tmp):
+        os.unlink(tmp)
+        print(f"{path}: repair did not yield a parseable file, left untouched",
+              file=sys.stderr)
+        return False
+
+    backup = f"{path}.corrupt-{time.strftime('%Y%m%d%H%M%S')}"
+    shutil.copy2(path, backup)
+    os.replace(tmp, path)
+    print(f"{path}: repaired ({joins} spilled lines rejoined), backup at {backup}",
+          file=sys.stderr)
+    return True
+
+
+def main():
+    if not os.path.isdir(KEYRING_DIR):
+        return 0
+
+    for name in sorted(os.listdir(KEYRING_DIR)):
+        if not name.endswith(".keyring"):
+            continue
+        path = os.path.join(KEYRING_DIR, name)
+        try:
+            if parses(path):
+                continue
+            repair_file(path)
+        except Exception as exc:  # never block the daemon from starting
+            print(f"{path}: {exc}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

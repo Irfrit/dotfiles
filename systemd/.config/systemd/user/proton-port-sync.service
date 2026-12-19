@@ -1,0 +1,12 @@
+[Unit]
+Description=Proton VPN NAT-PMP Port Forwarding Sync for Hayase
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/proton-port-sync.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

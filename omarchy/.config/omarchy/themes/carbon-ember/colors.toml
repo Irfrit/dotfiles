@@ -1,0 +1,32 @@
+# Carbon Ember: Warm dark carbon with muted copper & sage accents (HDR-tuned)
+mode = "dark"
+
+accent = "#C98963"
+selection = "#2E2623"
+muted = "#857D78"
+
+background = "#151414"
+dark_background = "#100F0F"
+darker_background = "#0B0A0A"
+lighter_background = "#201E1D"
+
+foreground = "#DFDAD4"
+dark_foreground = "#A49E98"
+light_foreground = "#EAE5DF"
+bright_foreground = "#F4F0EA"
+
+red = "#CE6F6D"
+yellow = "#CFA863"
+orange = "#C98963"
+green = "#7FA886"
+cyan = "#72A8A4"
+blue = "#7B9BB8"
+magenta = "#AE88A8"
+brown = "#A37E63"
+
+bright_red = "#DE8583"
+bright_yellow = "#DFBA78"
+bright_green = "#93BC9A"
+bright_cyan = "#87BCB8"
+bright_blue = "#91B0CC"
+bright_magenta = "#C29DBC"

@@ -1,0 +1,9 @@
+eq_preset = "Custom"
+
+eq = [-3, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+theme = ""
+
+[ytmusic]
+# client_id = "YOUR_GOOGLE_CLIENT_ID"
+# client_secret = "YOUR_GOOGLE_CLIENT_SECRET"
+cookies_from = "brave+gnomekeyring"

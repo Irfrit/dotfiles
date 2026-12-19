@@ -1,0 +1,32 @@
+# Carbon Pulse: HDR-tuned distraction-free dark slate theme
+mode = "dark"
+
+accent = "#739BC7"
+selection = "#283344"
+muted = "#7B8698"
+
+background = "#14171D"
+dark_background = "#0F1217"
+darker_background = "#0B0D11"
+lighter_background = "#1E232C"
+
+foreground = "#D8DEE8"
+dark_foreground = "#9BA5B4"
+light_foreground = "#E4E9F2"
+bright_foreground = "#EFF3FA"
+
+red = "#CE7074"
+yellow = "#CFA863"
+orange = "#C98B5E"
+green = "#72B093"
+cyan = "#6BB3B5"
+blue = "#739BC7"
+magenta = "#A587C2"
+brown = "#9C7E68"
+
+bright_red = "#DE868A"
+bright_yellow = "#DEBA78"
+bright_green = "#86C2A5"
+bright_cyan = "#80C5C7"
+bright_blue = "#8AB0D9"
+bright_magenta = "#B89DD4"

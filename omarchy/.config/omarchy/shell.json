@@ -1,0 +1,170 @@
+{
+  "bar": {
+    "layout": {
+      "center": [
+        {
+          "id": "omarchy.clock"
+        }
+      ],
+      "centerBegin": [
+        {
+          "id": "omarchy.system-update"
+        },
+        {
+          "id": "io.github.pch.omafeed"
+        }
+      ],
+      "centerEnd": [
+        {
+          "cities": [
+            {
+              "name": "Warsaw",
+              "zone": "Europe/Warsaw"
+            },
+            {
+              "name": "Dubai",
+              "zone": "Asia/Dubai"
+            },
+            {
+              "name": "Tokyo",
+              "zone": "Asia/Tokyo"
+            },
+            {
+              "name": "Los Angeles",
+              "zone": "America/Los_Angeles"
+            },
+            {
+              "name": "New York",
+              "zone": "America/New_York"
+            }
+          ],
+          "id": "omarchy.elsewhen"
+        },
+        {
+          "id": "io.github.twiking.omacontrol"
+        }
+      ],
+      "left": [
+        {
+          "id": "omarchy.menu"
+        },
+        {
+          "activeStyle": "subtle",
+          "density": "normal",
+          "focusedTitle": false,
+          "groupApps": false,
+          "hideEmpty": true,
+          "holdSuperNumbers": false,
+          "iconSize": 14,
+          "iconStyle": "color",
+          "id": "tornikegomareli.spaces",
+          "labelStyle": "number",
+          "perMonitor": false,
+          "settingsButton": "never",
+          "showApps": "all"
+        }
+      ],
+      "right": [
+        {
+          "id": "omarchy.keyboard-layout"
+        },
+        {
+          "id": "omarchy.agents"
+        },
+        {
+          "id": "omarchy.bluetooth"
+        },
+        {
+          "id": "io.github.tyrichards.tray",
+          "order": [
+            "Proton Mail Bridge",
+            "nosignal.davinci-resolve",
+            "Teams for Linux_status_icon_1"
+          ],
+          "widgets": [
+            {
+              "entry": {
+                "id": "nosignal.davinci-resolve"
+              }
+            }
+          ]
+        },
+        {
+          "id": "jankeesvw.notification-center"
+        },
+        {
+          "id": "omarchy.power"
+        },
+        {
+          "id": "omarchy.monitor"
+        },
+        {
+          "id": "omarchy.mv7plus"
+        },
+        {
+          "id": "omarchy.audio"
+        },
+        {
+          "id": "omarchy.network"
+        },
+        {
+          "id": "hass",
+          "shibumiModule": true
+        },
+        {
+          "id": "crmne.hyprmoncfg"
+        },
+        {
+          "id": "io.github.grichard99.omaproton-vpn"
+        },
+        {
+          "id": "io.github.twiking.omacontrol"
+        },
+        {
+          "id": "agx.screen-time"
+        },
+        {
+          "id": "b.omadoro",
+          "shibumiModule": true
+        }
+      ],
+      "tray": []
+    },
+    "position": "bottom",
+    "transparent": true
+  },
+  "cloneSourceRestores": [],
+  "dock": {
+    "background": "glassy",
+    "pinned": [
+      "omarchy-browser",
+      "folio",
+      "omarchy-terminal",
+      "omacalc",
+      "omawrite",
+      "cliamp",
+      "Game Vibes",
+      "omarchy-agent"
+    ],
+    "position": "bottom"
+  },
+  "idle": {
+    "lock": 300,
+    "screensaver": 150
+  },
+  "plugins": [
+    {
+      "id": "omarchy.nightlight"
+    },
+    {
+      "id": "bobbynicholas.omaland"
+    },
+    {
+      "id": "nosignal.davinci-resolve"
+    },
+    {
+      "id": "io.voxtype.settings"
+    }
+  ],
+  "version": 1
+}

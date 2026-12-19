@@ -1,0 +1,32 @@
+# Void Mono: HDR-tuned distraction-free dark monochrome theme
+mode = "dark"
+
+accent = "#848994"
+selection = "#2A2B30"
+muted = "#7E7E85"
+
+background = "#151517"
+dark_background = "#101012"
+darker_background = "#0B0B0D"
+lighter_background = "#202024"
+
+foreground = "#DCDAD3"
+dark_foreground = "#9D9C97"
+light_foreground = "#E8E6DF"
+bright_foreground = "#F2F0EA"
+
+red = "#D47070"
+yellow = "#D0A965"
+orange = "#C9885D"
+green = "#8EB078"
+cyan = "#7FA6A6"
+blue = "#8299B8"
+magenta = "#A88EB3"
+brown = "#967F6B"
+
+bright_red = "#E38686"
+bright_yellow = "#DFBC7B"
+bright_green = "#A2C28D"
+bright_cyan = "#94BABA"
+bright_blue = "#97AECC"
+bright_magenta = "#BBA2C7"

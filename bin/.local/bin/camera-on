@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+
+# If camera is already running, toggle OFF
+if pgrep -f "ffmpeg.*video10" >/dev/null; then
+    pkill -f "ffmpeg.*video10"
+    echo "Virtual camera stopped."
+    if command -v notify-send >/dev/null 2>&1; then
+        notify-send -a "Camera" "Virtual Camera" "Camera stopped" -i camera-webcam 2>/dev/null || true
+    fi
+    exit 0
+fi
+
+# Ensure loopback device exists
+if [ ! -e /dev/video10 ]; then
+    sudo modprobe v4l2loopback devices=1 video_nr=10 card_label="1080p Webcam" exclusive_caps=1
+fi
+
+DEVICE=$(ls -1 /dev/v4l/by-id/*S600*-index0 2>/dev/null | head -n 1)
+[ -z "$DEVICE" ] && DEVICE="/dev/video0"
+TARGET="/dev/video10"
+
+# Pure factory defaults (auto exposure, auto white balance, neutral colors)
+v4l2-ctl -d "$DEVICE" --set-ctrl=\
+auto_exposure=3,\
+white_balance_automatic=1,\
+focus_automatic_continuous=1,\
+brightness=0,\
+contrast=57,\
+saturation=82,\
+hue=0,\
+gamma=214,\
+gain=0,\
+sharpness=32,\
+power_line_frequency=1,\
+backlight_compensation=0 2>/dev/null || true
+
+# Stream pure raw MJPEG at 1080p 60fps (in background so toggle completes)
+nohup ffmpeg -hide_banner -loglevel error \
+    -f v4l2 -input_format mjpeg -video_size 1920x1080 -framerate 60 -i "$DEVICE" \
+    -codec copy -f v4l2 "$TARGET" >/dev/null 2>&1 &
+
+echo "1080p 60 FPS Virtual Camera started on /dev/video10."
+if command -v notify-send >/dev/null 2>&1; then
+    notify-send -a "Camera" "Virtual Camera" "Camera started (1080p 60 FPS on /dev/video10)" -i camera-webcam 2>/dev/null || true
+fi
+

@@ -1,0 +1,32 @@
+# Carbon Pine: Deep charcoal-pine with calm sage & teal accents (HDR-tuned)
+mode = "dark"
+
+accent = "#6FA898"
+selection = "#222E2B"
+muted = "#798681"
+
+background = "#121615"
+dark_background = "#0E1110"
+darker_background = "#0A0C0B"
+lighter_background = "#1C2220"
+
+foreground = "#D9E0DC"
+dark_foreground = "#99A6A0"
+light_foreground = "#E5ECE8"
+bright_foreground = "#F0F5F2"
+
+red = "#CC7270"
+yellow = "#CCA86A"
+orange = "#C48962"
+green = "#7AB088"
+cyan = "#6FA898"
+blue = "#759BB8"
+magenta = "#A48AB2"
+brown = "#9A8068"
+
+bright_red = "#DC8886"
+bright_yellow = "#DCBA7E"
+bright_green = "#8EC49C"
+bright_cyan = "#84BCAC"
+bright_blue = "#8BAFCC"
+bright_magenta = "#B89FC6"

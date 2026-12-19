@@ -1,0 +1,32 @@
+# E-Ink RGB (Dark): Omarchy v4 / Aether colors.toml
+mode = "dark"
+
+accent = "#7F9FC2"
+selection = "#3A3A34"
+muted = "#8F8C81"
+
+background = "#1F1F1C"
+dark_background = "#171715"
+darker_background = "#0F0F0E"
+lighter_background = "#2A2A26"
+
+foreground = "#D9D6CB"
+dark_foreground = "#A9A69B"
+light_foreground = "#E6E3DA"
+bright_foreground = "#F4F2EA"
+
+red = "#D0705D"
+yellow = "#CDAA45"
+orange = "#D08A4A"
+green = "#7FA07A"
+cyan = "#6FAAA6"
+blue = "#7F9FC2"
+magenta = "#B97FA0"
+brown = "#A8745F"
+
+bright_red = "#E08470"
+bright_yellow = "#DDBB58"
+bright_green = "#92B38C"
+bright_cyan = "#85BDB9"
+bright_blue = "#96B4D4"
+bright_magenta = "#CC93B4"

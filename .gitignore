@@ -1,0 +1,13 @@
+# Machine-specific Hyprland configs (never sync between desktop & laptop)
+hypr/.config/hypr/monitors.lua
+hypr/.config/hypr/hyprmoncfg-monitors.lua
+hypr/.config/hypr/input.lua
+hypr/.config/hypr/omacontrol.lua
+
+# Backups, locks, and OS junk
+*.bak
+*.bak.*
+*.lock
+*.log
+.DS_Store
+.tmp-*

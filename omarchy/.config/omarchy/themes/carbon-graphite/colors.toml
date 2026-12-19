@@ -1,0 +1,32 @@
+# Carbon Graphite: Cool neutral graphite with muted indigo-slate accent (HDR-tuned)
+mode = "dark"
+
+accent = "#8B8FC7"
+selection = "#272938"
+muted = "#7D8194"
+
+background = "#141517"
+dark_background = "#0F1012"
+darker_background = "#0B0B0D"
+lighter_background = "#1E2026"
+
+foreground = "#DCE0E8"
+dark_foreground = "#9CA1B0"
+light_foreground = "#E7EAF2"
+bright_foreground = "#F2F4FA"
+
+red = "#CE7078"
+yellow = "#CFA968"
+orange = "#C88A64"
+green = "#76B094"
+cyan = "#6EB0B5"
+blue = "#7A9BC7"
+magenta = "#8B8FC7"
+brown = "#9C806C"
+
+bright_red = "#DE868E"
+bright_yellow = "#DFBB7D"
+bright_green = "#8AC4A8"
+bright_cyan = "#83C4C9"
+bright_blue = "#90B0DB"
+bright_magenta = "#A2A6DB"
