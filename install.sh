@@ -61,14 +61,25 @@ ensure_real_dirs() {
   done
 }
 
-# Move any existing non-symlink target files that would collide with Stow into BACKUP_DIR
+# Move any existing target files (or non-stow symlinks) that would collide with Stow into BACKUP_DIR
 backup_conflicts() {
   local pkg="$1"
   local backed_up=0
   while IFS= read -r -d '' src; do
     local rel="${src#"$DOTFILES_DIR/$pkg/"}"
     local dst="$HOME/$rel"
-    if [[ -e "$dst" && ! -L "$dst" ]]; then
+    local should_backup=0
+    if [[ -L "$dst" ]]; then
+      local resolved
+      resolved="$(readlink -f "$dst" 2>/dev/null || true)"
+      if [[ "$resolved" != "$DOTFILES_DIR/"* ]]; then
+        should_backup=1
+      fi
+    elif [[ -e "$dst" ]]; then
+      should_backup=1
+    fi
+
+    if [[ $should_backup -eq 1 ]]; then
       if [[ $DRY_RUN -eq 1 ]]; then
         echo "[dry-run] would back up $dst -> $BACKUP_DIR/$rel"
       else
