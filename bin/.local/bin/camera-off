@@ -1,3 +1,0 @@
-#!/usr/bin/env bash
-pkill -f "ffmpeg.*video10"
-echo "Virtual camera stopped."
