@@ -20,10 +20,16 @@ local function compile_and_run(compiler, flags, use_input)
   vim.cmd("write")
 
   -- Put executable next to source file
+  local dir = vim.fn.fnamemodify(source, ":h")
   local output = vim.fn.fnamemodify(source, ":r") .. ".out"
 
-  -- Optional input redirection
-  local input = use_input and " < inp" or ""
+  -- Optional input redirection (check next to source file first, then cwd)
+  local input = ""
+  if use_input then
+    local local_inp = dir .. "/inp"
+    local inp_path = vim.fn.filereadable(local_inp) == 1 and local_inp or "inp"
+    input = " < " .. vim.fn.shellescape(inp_path)
+  end
 
   local command = string.format(
     "%s %s %s -o %s && %s%s",
@@ -39,20 +45,20 @@ local function compile_and_run(compiler, flags, use_input)
   vim.cmd("botright 12split | terminal " .. command)
 end
 
--- F10: GCC + AddressSanitizer, input from inp
+-- F10: GCC + ASan/UBSan, input from inp
 vim.keymap.set("n", "<F10>", function()
-  compile_and_run("g++", "-fsanitize=address -std=c++23 -DONPC -O2", true)
-end, { desc = "CP: GCC + ASan (inp)" })
+  compile_and_run("g++", "-fsanitize=address,undefined -std=c++23 -DONPC -O2", true)
+end, { desc = "CP: GCC + ASan/UBSan (inp)" })
 
--- F11: GCC + AddressSanitizer, interactive input
+-- F11: GCC + ASan/UBSan + warnings, interactive input
 vim.keymap.set("n", "<F11>", function()
-  compile_and_run("g++", "-fsanitize=address -std=c++23 -Wall -Wextra -Wshadow -DONPC -O2", false)
-end, { desc = "CP: GCC + ASan (interactive)" })
+  compile_and_run("g++", "-fsanitize=address,undefined -std=c++23 -Wall -Wextra -Wshadow -DONPC -O2", false)
+end, { desc = "CP: GCC + ASan/UBSan (interactive)" })
 
--- F12: GCC + AddressSanitizer, input from inp
+-- F12: GCC + ASan/UBSan + warnings, input from inp
 vim.keymap.set("n", "<F12>", function()
-  compile_and_run("g++", "-fsanitize=address -std=c++23 -Wall -Wextra -Wshadow -DONPC -O2", true)
-end, { desc = "CP: GCC + ASan + warnings (inp)" })
+  compile_and_run("g++", "-fsanitize=address,undefined -std=c++23 -Wall -Wextra -Wshadow -DONPC -O2", true)
+end, { desc = "CP: GCC + ASan/UBSan + warnings (inp)" })
 
 -- Alternative: Clang compiler (uncomment to use)
 

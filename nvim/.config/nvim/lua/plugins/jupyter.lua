@@ -160,7 +160,7 @@ return {
                 end
               elseif line:match("^%s*```%s*$") then
                 if fence_start + 1 <= l - 1 then
-                  vim.fn.MoltenEvaluateRange(kernel_id, fence_start + 1, l - 1)
+                  vim.fn.MoltenEvaluateRange(fence_start + 1, l - 1)
                   ran = ran + 1
                 end
                 in_fence = false
@@ -256,22 +256,27 @@ return {
         end)
       end
 
-      -- Activate immediately on the first markdown/quarto buffer that triggered lazy-loading
-      activate_otter(vim.api.nvim_get_current_buf())
-
-      -- Activate on every subsequent markdown/quarto buffer, and retry after typing/saving the first code block
+      -- Activate on every markdown/quarto buffer, and only attach retry autocmds to those buffers
       local group = vim.api.nvim_create_augroup("otter-activate", { clear = true })
+      local function attach_otter(buf)
+        activate_otter(buf)
+        vim.api.nvim_create_autocmd({ "InsertLeave", "BufWritePost" }, {
+          group = group,
+          buffer = buf,
+          callback = function(ev)
+            activate_otter(ev.buf)
+          end,
+        })
+      end
+
+      -- Activate immediately on the first markdown/quarto buffer that triggered lazy-loading
+      attach_otter(vim.api.nvim_get_current_buf())
+
       vim.api.nvim_create_autocmd("FileType", {
         pattern = { "markdown", "quarto" },
         group = group,
         callback = function(ev)
-          activate_otter(ev.buf)
-        end,
-      })
-      vim.api.nvim_create_autocmd({ "InsertLeave", "BufWritePost" }, {
-        group = group,
-        callback = function(ev)
-          activate_otter(ev.buf)
+          attach_otter(ev.buf)
         end,
       })
     end,

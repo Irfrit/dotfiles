@@ -13,6 +13,8 @@ return {
   -- Easy .NET workflow: solution explorer, test runner, NuGet UI, build/run pickers
   {
     "GustavEikaas/easy-dotnet.nvim",
+    ft = { "cs", "fs", "vb", "csproj", "fsproj", "sln", "slnx" },
+    cmd = "Dotnet",
     dependencies = { "nvim-lua/plenary.nvim" },
     config = function()
       local dotnet_tools = vim.fn.expand("~/.dotnet/tools")

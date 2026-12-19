@@ -4,5 +4,8 @@ require("config.remote_clipboard").setup()
 -- Add any additional options here
 vim.opt.relativenumber = false
 vim.opt.spelllang = { "en", "pl" }
-vim.g.python3_host_prog = vim.fn.expand("~/.virtualenvs/neovim/bin/python3")
+local nvim_py = vim.fn.expand("~/.virtualenvs/neovim/bin/python3")
+if vim.fn.executable(nvim_py) == 1 then
+  vim.g.python3_host_prog = nvim_py
+end
 vim.opt.wrap = true

@@ -26,7 +26,7 @@ return {
               return
             end
 
-            on_dir(vim.fs.root(bufnr, { ".git" }))
+            on_dir(vim.fs.root(bufnr, { ".git" }) or vim.fn.getcwd())
           end,
         },
       },
