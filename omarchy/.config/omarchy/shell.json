@@ -1,5 +1,6 @@
 {
   "bar": {
+    "background": "glassy",
     "layout": {
       "center": [
         {
@@ -130,8 +131,7 @@
       ],
       "tray": []
     },
-    "position": "bottom",
-    "transparent": true
+    "position": "bottom"
   },
   "cloneSourceRestores": [],
   "dock": {

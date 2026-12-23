@@ -53,6 +53,10 @@ hl.config({
   cursor = {
     no_hardware_cursors = 1,
   },
+  render = {
+    -- Prevent blown-out / overexposed screenshots in HDR mode (cm = hdredid).
+    keep_unmodified_copy = 0,
+  },
 })
 
 -- Disable window transparency everywhere by default.
