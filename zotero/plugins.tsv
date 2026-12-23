@@ -1,0 +1,11 @@
+# Zotero plugins manifest (tab-separated: addon_id<TAB>source)
+# Source is either "local" (vendored in zotero/local-plugins/<id>.xpi) or a direct .xpi URL.
+better-bibtex@iris-advies.com	https://github.com/retorquere/zotero-better-bibtex/releases/download/v9.0.81/zotero-better-bibtex-9.0.81.xpi
+Knowledge4Zotero@windingwind.com	https://github.com/windingwind/zotero-better-notes/releases/download/v3.3.6/better-notes-for-zotero.xpi
+bionicReader@euclpts.com	https://github.com/windingwind/bionic-for-zotero/releases/download/v0.4.3/bionic-for-zotero.xpi
+zoteroAddons@ytshen.com	https://github.com/syt2/zotero-addons/releases/download/V11.1.2/zotero-addons.xpi
+reading-list@hotmail.com	https://github.com/Dominic-DallOsto/zotero-reading-list/releases/download/v1.7.3/zotero-reading-list.xpi
+zotero-mcp-plugin@autoagent.my	https://github.com/cookjohn/zotero-mcp/releases/download/v1.9.0/zotero-mcp-plugin-1.9.0.xpi
+zoteroattanger@polygon.org	https://github.com/muisedestiny/zotero-attanger/releases/latest/download/zotero-attanger.xpi
+lgfetcher@example.com	local
+pdferret@example.com	local

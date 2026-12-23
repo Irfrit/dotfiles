@@ -2,9 +2,11 @@
 set -euo pipefail
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DEFAULT_PACKAGES=(shell hypr omarchy terminals nvim cli env systemd bin)
+DEFAULT_PACKAGES=(shell hypr omarchy terminals nvim cli omafeed env systemd bin)
 BACKUP_DIR="$HOME/.dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
 DRY_RUN=0
+RUN_ZOTERO=0
+EXPLICIT_PACKAGES=0
 PACKAGES=()
 
 usage() {
@@ -17,7 +19,7 @@ machine-specific files (monitors.lua, input.lua, hyprmoncfg-monitors.lua)
 are never overwritten or tracked.
 
 Available packages:
-  shell hypr omarchy terminals nvim cli env systemd bin
+  shell hypr omarchy terminals nvim cli omafeed env systemd bin zotero
 EOF
 }
 
@@ -25,12 +27,14 @@ for arg in "$@"; do
   case "$arg" in
     -h|--help) usage; exit 0 ;;
     -n|--dry-run) DRY_RUN=1 ;;
-    *) PACKAGES+=("$arg") ;;
+    zotero) RUN_ZOTERO=1; EXPLICIT_PACKAGES=1 ;;
+    *) PACKAGES+=("$arg"); EXPLICIT_PACKAGES=1 ;;
   esac
 done
 
-if [[ ${#PACKAGES[@]} -eq 0 ]]; then
+if [[ $EXPLICIT_PACKAGES -eq 0 ]]; then
   PACKAGES=("${DEFAULT_PACKAGES[@]}")
+  RUN_ZOTERO=1
 fi
 
 if ! command -v stow >/dev/null 2>&1; then
@@ -51,6 +55,7 @@ ensure_real_dirs() {
     "$HOME/.config/omarchy/themed"
     "$HOME/.config/omarchy/extensions"
     "$HOME/.config/omarchy/branding"
+    "$HOME/.config/omafeed"
     "$HOME/.config/uwsm/env.d"
     "$HOME/.config/environment.d"
     "$HOME/.config/systemd/user"
@@ -144,7 +149,17 @@ for pkg in "${PACKAGES[@]}"; do
   fi
 done
 
-setup_discord_themes
+if [[ ${#PACKAGES[@]} -gt 0 ]]; then
+  setup_discord_themes
+fi
+
+if [[ $RUN_ZOTERO -eq 1 && -x "$DOTFILES_DIR/zotero/setup.sh" ]]; then
+  if [[ $DRY_RUN -eq 1 ]]; then
+    "$DOTFILES_DIR/zotero/setup.sh" --dry-run
+  else
+    "$DOTFILES_DIR/zotero/setup.sh"
+  fi
+fi
 
 cat <<'EOF'
 
