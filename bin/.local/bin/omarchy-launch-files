@@ -1,0 +1,3 @@
+#!/bin/bash
+# Override Omarchy's Folio launcher so `omarchy launch files` opens Flea.
+exec setsid uwsm-app -- flea --gui

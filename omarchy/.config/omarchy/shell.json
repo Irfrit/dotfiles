@@ -40,9 +40,6 @@
             }
           ],
           "id": "omarchy.elsewhen"
-        },
-        {
-          "id": "io.github.twiking.omacontrol"
         }
       ],
       "left": [
@@ -116,9 +113,6 @@
           "id": "crmne.hyprmoncfg"
         },
         {
-          "id": "io.github.grichard99.omaproton-vpn"
-        },
-        {
           "id": "io.github.twiking.omacontrol"
         },
         {
@@ -127,6 +121,9 @@
         {
           "id": "b.omadoro",
           "shibumiModule": true
+        },
+        {
+          "id": "io.github.grichard99.omaproton-vpn"
         }
       ],
       "tray": []
@@ -138,12 +135,12 @@
     "background": "glassy",
     "pinned": [
       "omarchy-browser",
-      "folio",
-      "omarchy-terminal",
       "omacalc",
+      "omarchy-terminal",
       "omawrite",
       "cliamp",
       "Game Vibes",
+      "com.thisisgm.flea",
       "omarchy-agent"
     ],
     "position": "bottom"

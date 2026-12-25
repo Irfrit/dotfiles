@@ -1,0 +1,3 @@
+#!/bin/bash
+# Override Omarchy's Folio launcher so `omarchy launch files cwd` opens Flea in the active directory.
+exec setsid uwsm-app -- flea --gui "$(omarchy-cmd-terminal-cwd)"
