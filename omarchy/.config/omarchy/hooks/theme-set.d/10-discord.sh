@@ -12,6 +12,7 @@ possible_paths=(
     "$HOME/.config/Equicord/themes"
     "$HOME/.config/equibop/themes"
     "$HOME/.config/legcord/themes"
+    "$HOME/.config/rustcord/themes"
     "$HOME/.var/app/com.discordapp.Discord/config/Vencord/themes"
     "$HOME/.var/app/dev.vencord.Vesktop/config/vesktop/themes"
     "$HOME/.var/app/io.github.equicord.equibop/config/equibop/themes"

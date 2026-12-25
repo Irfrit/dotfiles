@@ -49,7 +49,7 @@ Existing conflicting files are automatically backed up to `~/.dotfiles-backup-<t
 
 ## Discord Themes
 
-`install.sh` symlinks `~/.config/equibop/themes`, `~/.config/Vencord/themes`, and `~/.config/Equicord/themes` to `~/.config/vesktop/themes`, so Omarchy's `10-discord.sh` theme-set hook keeps all installed Discord clients in sync automatically.
+`install.sh` symlinks `~/.config/equibop/themes`, `~/.config/Vencord/themes`, `~/.config/Equicord/themes`, and `~/.config/rustcord/themes` to `~/.config/vesktop/themes`, so Omarchy's `10-discord.sh` theme-set hook keeps all installed Discord clients in sync automatically.
 
 ## Zotero
 

@@ -100,13 +100,14 @@ backup_conflicts() {
   fi
 }
 
-# Symlink Discord client theme folders so Vesktop & Equibop share Omarchy themes
+# Symlink Discord client theme folders so Vesktop, Equibop & RustCord share Omarchy themes
 setup_discord_themes() {
   local primary="$HOME/.config/vesktop/themes"
   local clients=(
     "$HOME/.config/equibop/themes"
     "$HOME/.config/Vencord/themes"
     "$HOME/.config/Equicord/themes"
+    "$HOME/.config/rustcord/themes"
   )
 
   if [[ $DRY_RUN -eq 1 ]]; then
