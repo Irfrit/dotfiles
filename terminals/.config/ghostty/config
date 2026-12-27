@@ -14,13 +14,12 @@ confirm-close-surface=false
 resize-overlay = never
 gtk-toolbar-style = flat
 
-# Cursor hustyling
+# Cursor styling
 cursor-style = "block"
 cursor-style-blink = false
 
-
 custom-shader = shaders/cursor_warp.glsl
-custom-shader-animation =  always
+custom-shader-animation = always
 
 # Cursor styling + SSH session terminfo
 # (all shell integration options must be passed together)
